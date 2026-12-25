@@ -51,6 +51,14 @@ flowchart LR
     FC1 <-.->|SITL / Physics Sync| SITL
 ```
 
+
+### FPV Child Scout — Block Diagram
+
+<img width="1266" height="818" alt="WhatsApp Image 2026-12-25 at 10 59 15 PM" src="https://github.com/user-attachments/assets/fb44b0f6-ee6c-4506-960f-4c67471db332" />
+
+## Circuit Diagram 
+<img width="1266" height="971" alt="WhatsApp Image 2026-12-25 at 10 59 49 PM" src="https://github.com/user-attachments/assets/2e1890f6-cc7f-46f9-a629-458624528afa" />
+
 ## Hardware & Software
 - **Target:** S500 + Pixhawk 2.4.8 (ArduPilot, `sysid 1`) & 5-in FPV scout (`sysid 2`)
 - **Bench Prototype:** ESP32 + MPU6050 (I2C) + 4× N-MOSFET drivers (`100Ω`, `10kΩ`, `1N5819`) + `cfclient` (Wi-Fi UDP `192.168.43.42:2390`)
