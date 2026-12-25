@@ -14,6 +14,43 @@ Pairs a heavy **parent carrier** (`S500`, `sysid 1`) with a compact **one-way ch
 - **CoG & Stability:** Symmetrical centerline under-belly mount, low-impulse release, pre-drop attitude tuning.
 - **Comms Loss:** Parent hovers as line-of-sight relay; child sends last packet and stops on dropout.
 
+## System Architecture
+
+```mermaid
+flowchart LR
+    subgraph GCS["Ground Control Station (GCS)"]
+        UI["Operator UI / Mission Planner"]
+        ML["MAVLink Control (pymavlink)"]
+        UI --> ML
+    end
+
+    subgraph PARENT["Parent Carrier — S500 (sysid 1)"]
+        FC1["Pixhawk 2.4.8 (ArduPilot)"]
+        RELAY["Airborne LoS Relay"]
+        LATCH["CoG-Balanced Centerline Latch"]
+        FC1 -->|PWM Trigger| LATCH
+        FC1 --- RELAY
+    end
+
+    subgraph CHILD["Child Scout — 5-in FPV (sysid 2)"]
+        FC2["Scout Controller & Payload"]
+        FS["Link-Loss Failsafe (Send Last Data & Stop)"]
+        FC2 --> FS
+    end
+
+    subgraph VAL["Validation & Simulation Layer"]
+        SITL["Dual ArduPilot SITL (run_demo.sh)"]
+        GZ["Gazebo Jetty (rotor_rebels_mission.sdf)"]
+        ESP["ESP32 Bench Demo (MPU6050 I2C → cfclient UDP)"]
+        SITL <--> GZ
+    end
+
+    ML <==>|MAVLink C2 & Telemetry| RELAY
+    LATCH -.->|One-Way Deployment| FC2
+    FC2 -->|Relayed Telemetry & Data| RELAY
+    FC1 <-.->|SITL / Physics Sync| SITL
+```
+
 ## Hardware & Software
 - **Target:** S500 + Pixhawk 2.4.8 (ArduPilot, `sysid 1`) & 5-in FPV scout (`sysid 2`)
 - **Bench Prototype:** ESP32 + MPU6050 (I2C) + 4× N-MOSFET drivers (`100Ω`, `10kΩ`, `1N5819`) + `cfclient` (Wi-Fi UDP `192.168.43.42:2390`)
