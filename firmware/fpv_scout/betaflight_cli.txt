@@ -1,0 +1,21 @@
+# Receiver on UART2 (T2/R2)
+serial 1 64 115200 57600 0 115200
+feature RX_SERIAL
+set serialrx_provider = CRSF
+
+# VTX SmartAudio on T1 (use 8192 instead of 2048 for Tramp)
+serial 0 2048 115200 57600 0 115200
+
+# Motors
+set motor_pwm_protocol = DSHOT300
+set dshot_bidir = OFF
+
+# Current sensor (55A ESC)
+set ibata_scale = 400
+set ibata_offset = 0
+
+# Arm on AUX1, Angle mode on AUX2
+aux 0 0 0 1700 2100 0 0
+aux 1 1 1 1300 2100 0 0
+
+save
